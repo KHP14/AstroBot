@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interstellar Adventure</title>
+  <style>
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      background-color: black;
+    }
+
+    .container {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+   
+    .background {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      animation: zoomMove 20s ease-in-out infinite alternate;
+      filter: brightness(0.9);
+    }
+
+    @keyframes zoomMove {
+      0% {
+        transform: scale(1) translate(0, 0);
+      }
+      100% {
+        transform: scale(1.1) translate(-15px, -15px);
+      }
+    }
+
+  
+    body::before, body::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+      z-index: -1;
+      opacity: 0.3;
+      animation: starsMove 40s linear infinite;
+    }
+
+    @keyframes starsMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 1000px 1000px; }
+    }
+
+  
+    .content {
+      text-align: center;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .content h1 {
+      font-size: 50px;
+      margin-bottom: 25px;
+      font-weight: 600;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+   
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #fff, 0 0 20px #ffb347, 0 0 30px #ffcc33;
+      }
+      to {
+        text-shadow: 0 0 20px #fff, 0 0 30px #ffea00, 0 0 40px #ffea00;
+      }
+    }
+
+    button {
+      font-size: 24px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      padding: 12px 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(6px);
+      animation: buttonFloat 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes buttonFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: black;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    }
+
+   
+    .home-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 32px;
+      background: black;
+      color: white;
+      border-radius: 5px;
+      padding: 5px 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .home-icon:hover {
+      transform: scale(1.2);
+    }
+
+    .home-icon a {
+      color: white;
+      text-decoration: none;
+    }
+
+    
+    .chatbot-icon {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: #f0f0f0;
+      border-radius: 50%;
+      padding: 10px;
+      animation: pulse 2s infinite;
+    }
+
+    .chatbot-icon img {
+      width: 50px;
+      height: 50px;
+    }
+
+ @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+      }
+      70% {
+        box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+      }
+    }
+     @media (max-width: 600px) {
+      .home-icon {
+        font-size: 26px;
+        padding: 4px 8px;
+        top: 15px;
+        right: 15px;
+      }
+
+      .chatbot-icon img {
+        width: 40px;
+        height: 40px;
+      }
+
+      button {
+        padding: 10px 30px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <img src="images/solar_system.jpg" alt="Solar System" class="background" />
+
+    
+    <div class="content">
+      <h1>Launch into an interstellar adventure!</h1>
+      <button id="start-btn">Let’s go</button>
+    </div>
+
+    
+    <div class="home-icon">
+      <a href="index.html">&#8962;</a>
+    </div>
+
+
+    
+  <div class="chatbot-icon">
+    <a href="chatbot.html">
+     <img src="images/chatbot.png" alt="Chatbot" />
+    </a>
+  </div>
+
+</div>
+
+  <script src="script.js"></script>
+
+ 
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AstroBot 🌌 Commands Fixed</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { 
+    margin:0; 
+    font-family:'Poppins', sans-serif; 
+    height:100vh; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    background:#0d0d2b; 
+    overflow:hidden; 
+  }
+  .chatbox 
+  { 
+    width:90%; 
+    max-width:650px; 
+    height:80vh; 
+    display:flex; 
+    flex-direction:column; 
+    background:rgba(10,10,35,0.85); 
+    border-radius:25px; 
+    padding:20px; 
+    box-shadow:0 0 40px #3d3d8baa; 
+    backdrop-filter:blur(10px); 
+  }
+  .astro-header 
+  { 
+    text-align:center; margin-bottom:15px; 
+}
+  .astro-header h1 
+  {
+    color:#9aa8ff; font-size:30px; letter-spacing:2px;
+    text-shadow:0 0 15px #5a5ac7aa; margin:0;
+  }
+  .astro-header p 
+  { 
+    color:#d0d0ff; 
+    opacity:0.9; 
+    font-size:16px; 
+    margin:5px 0 10px; 
+}
+  .astro-logo 
+  { 
+    width:80px; 
+    height:80px; 
+    opacity:0.3; 
+    margin-bottom:5px; 
+}
+  #chat 
+  { 
+    flex:1; 
+    overflow-y:auto; 
+    padding-right:10px; 
+    scroll-behavior:smooth; 
+}
+  .message 
+  {
+    margin:10px 0; 
+    padding:12px 18px; 
+    border-radius:20px; 
+    line-height:1.5;
+    max-width:80%; 
+    position:relative; 
+    word-wrap:break-word; 
+    transition:0.3s;
+  }
+  .user 
+  {
+    background:linear-gradient(145deg,#2e2e6a,#5a5ac7);
+    align-self:flex-end; 
+    color:#fff; 
+    box-shadow:0 0 15px #5a5ac7aa;
+  }
+  .bot 
+  {
+    background:linear-gradient(145deg,#14143d,#2e2e6a);
+    align-self:flex-start; 
+    color:#fff; 
+    box-shadow:0 0 15px #3d3d8baa;
+  }
+  .bot::before 
+  {
+    content:'🤖'; 
+    position:absolute; 
+    left:-35px; 
+    top:50%;
+    transform:translateY(-50%); 
+    font-size:28px;
+  }
+  .input-area 
+  { 
+    display:flex; 
+    margin-top:10px; 
+}
+  input 
+  {
+    flex:1; 
+    padding:14px 16px; 
+    border:none; 
+    border-radius:15px;
+    background:rgba(30,30,60,0.8); 
+    color:#fff; 
+    outline:none;
+    font-size:16px; 
+    box-shadow:0 0 15px #3d3d8baa;
+  }
+  button 
+  {
+    margin-left:10px; 
+    padding:14px 20px; 
+    border-radius:15px; 
+    border:none;
+    background:linear-gradient(145deg,#3d3d8b,#5a5ac7); 
+    color:#fff; 
+    cursor:pointer;
+    font-weight:600; 
+    font-size:16px; 
+    transition:0.2s; 
+    box-shadow:0 0 15px #5a5ac7aa;
+  }
+  button:hover 
+  {
+    background:linear-gradient(145deg,#5a5ac7,#7a7ae0);
+    box-shadow:0 0 25px #7a7ae0bb;
+  }
+  .loader 
+  {
+    border:4px solid #fff3; 
+    border-top:4px solid #5a5ac7;
+    border-radius:50%; 
+    width:20px; 
+    height:20px;
+    animation:spin 1s linear infinite; 
+    display:inline-block;
+    margin-left:10px;
+  }
+  @keyframes spin 
+  {
+     100% { transform:rotate(360deg); }
+   }
+
+   .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      border: none;
+      font-size: 2rem;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: floatBtn 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBtn 
+    {
+      from 
+      { 
+        transform: translateY(-50%) scale(1); 
+    }
+      to 
+      { 
+        transform: translateY(-55%) scale(1.1); 
+    }
+    }
+
+    .nav-btn:hover 
+    {
+      background: rgba(255, 255, 255, 0.9);
+      color: black;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+    }
+
+    .left 
+    { 
+        left: 10px; 
+    }
+    .right 
+    { 
+        right: 10px;
+     }
+   
+   @media (max-width: 768px) {
+      .content {
+        padding: 18px;
+        max-width: 90%;
+      }
+
+      .content h1 {
+        font-size: 2.2rem;
+      }
+
+      .content p {
+        font-size: 0.95rem;
+      }
+
+      .nav-btn {
+        font-size: 1.5rem;
+        padding: 8px 12px;
+      }
+
+      .chatbot-icon img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 15px;
+      }
+
+      .content h1 {
+        font-size: 1.8rem;
+      }
+
+      .content p {
+        font-size: 0.9rem;
+      }
+
+      .nav-btn {
+        font-size: 1.2rem;
+      }
+    }
+</style>
+</head>
+<body>
+<div class="chatbox">
+  <div class="astro-header">
+    <img src="https://cdn-icons-png.flaticon.com/512/3212/3212608.png" class="astro-logo" alt="AstroBot Logo">
+    <h1>ASTROBOT 🌌</h1>
+    <p>By Draco 🚀 & KHP 🌌 | Commands Fixed</p>
+  </div>
+
+  <div id="chat"></div>
+
+  <div class="input-area">
+    <input id="userInput" placeholder="Ask AstroBot or type a command..." />
+    <button id="sendBtn">Send</button>
+  </div>
+</div>
+
+<script>
+const GOOGLE_API_KEY = "AIzaSyAGAAOdSjtxYvJnUtfnZtVSWZZnVfckiOY";
+const GOOGLE_CX = "37b0c7572655c4e74";
+const NASA_KEY = "DEMO_KEY"; 
+
+const facts = [
+  "A day on Venus is longer than a year on Venus.",
+  "Neutron stars can spin 600 times per second.",
+  "There are more trees on Earth than stars in our galaxy.",
+  "The footprints on the Moon will stay for millions of years."
+];
+
+const jokes = [
+  "Why did the sun go to school? To get a little brighter! ☀",
+  "What do you call a tick on the moon? A luna-tick 🌕",
+  "I asked the moon for money... it said it's on a phase. 🌙"
+];
+
+
+
+function appendMessage(sender, text) {
+  const chat = document.getElementById("chat");
+  const msg = document.createElement("div");
+  msg.classList.add("message", sender);
+  msg.innerHTML = text;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+  return msg;
+}
+
+
+
+async function googleSearch(query) {
+  const botMsg = appendMessage("bot", 'Searching the cosmos... <span class="loader"></span>');
+  try {
+    const res = await fetch(`https://www.googleapis.com/customsearch/v1?key=${GOOGLE_API_KEY}&cx=${GOOGLE_CX}&q=${encodeURIComponent(query)}`);
+    const data = await res.json();
+    let reply = "";
+    if (data.items && data.items.length > 0) {
+      reply = data.items.slice(0, 3).map(item => 
+        `🔹 <b>${item.title}</b><br>${item.snippet}<br><a href="${item.link}" target="_blank">${item.link}</a>`
+      ).join("<br><br>");
+    } else reply = "Hmm... I couldn’t find anything in the known universe 🌑";
+    botMsg.innerHTML = reply;
+  } catch (err) {
+    botMsg.innerHTML = "Error fetching data 🚫";
+    console.error(err);
+  }
+}
+
+
+
+async function handleCommand(command) {
+  const lower = command.toLowerCase();
+
+  if (lower === "/fact") {
+    appendMessage("bot", facts[Math.floor(Math.random() * facts.length)]);
+    return true;
+  }
+
+  if (lower === "/joke") {
+    appendMessage("bot", jokes[Math.floor(Math.random() * jokes.length)]);
+    return true;
+  }
+
+  if (lower === "/apod") {
+    const botMsg = appendMessage("bot", 'Fetching NASA APOD... <span class="loader"></span>');
+    try {
+      const res = await fetch(`https://api.nasa.gov/planetary/apod?api_key=${NASA_KEY}`);
+      const data = await res.json();
+      botMsg.innerHTML = `<b>${data.title}</b><br>${data.explanation}<br><img src="${data.url}" width="100%">`;
+    } catch {
+      botMsg.innerHTML = "🚫 Could not fetch NASA data.";
+    }
+    return true;
+  }
+
+  if (lower === "/news") {
+    const botMsg = appendMessage("bot", 'Fetching latest space news... <span class="loader"></span>');
+    try {
+      const res = await fetch("https://api.spaceflightnewsapi.net/v3/articles?_limit=3");
+      const data = await res.json();
+      const news = data.map(a =>
+        `🛰 <b>${a.title}</b><br><a href="${a.url}" target="_blank">Read more</a>`
+      ).join("<br><br>");
+      botMsg.innerHTML = news;
+    } catch {
+      botMsg.innerHTML = "🚫 Could not fetch news.";
+    }
+    return true;
+  }
+
+  return false;
+}
+
+
+
+async function sendMessage() {
+  const input = document.getElementById("userInput");
+  const query = input.value.trim();
+  if (!query) return;
+  appendMessage("user", query);
+  input.value = "";
+  const isCommand = await handleCommand(query);
+  if (!isCommand) googleSearch(query);
+}
+
+document.getElementById("sendBtn").addEventListener("click", sendMessage);
+document.getElementById("userInput").addEventListener("keypress", e => {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+</body>
+</html>
